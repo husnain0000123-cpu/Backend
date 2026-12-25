@@ -3,7 +3,7 @@ export const PAYMENT_STATUSES = ['pending', 'paid', 'failed', 'refunded'];
 /** Add a gateway here together with its handler in services/paymentService.js. */
 export const PAYMENT_METHODS = ['cod', 'bank_transfer'];
 export const CONDITIONS = ['new', 'used', 'refurbished'];
-export const CATEGORY_GROUPS = ['photocopiers', 'printers', 'scanners', 'supplies', 'accessories'];
+export const CATEGORY_GROUPS = ['photocopiers', 'printers', 'computers', 'scanners', 'supplies', 'accessories'];
 export const STATUS_TRANSITIONS = {
   pending: ['confirmed', 'processing', 'cancelled'],
   confirmed: ['processing', 'shipped', 'cancelled'],

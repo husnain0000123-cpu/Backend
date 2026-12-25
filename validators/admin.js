@@ -22,7 +22,7 @@ export const contact = z.object({ ...person, phone: z.union([z.literal(''), phon
 const currency = z.string().trim().toUpperCase().refine((v) => Intl.supportedValuesOf('currency').includes(v), 'Use a three-letter currency code such as PKR.');
 const amount = z.number().int().min(0).max(1_000_000_000);
 export const settings = z.object({
-  storeName: requiredText(80, 'Website name'), tagline: text(160), logo: optionalImageUrl, favicon: optionalImageUrl,
+  storeName: requiredText(80, 'Website name'), ownerName: text(80), tagline: text(160), logo: optionalImageUrl, favicon: optionalImageUrl,
   contactEmail: z.union([z.literal(''), email]), phone: z.union([z.literal(''), phone]),
   whatsapp: z.union([z.literal(''), z.string().trim().regex(/^\+?\d{8,15}$/, 'Use the international format, digits only, such as +923001234567.')]),
   address: text(300), businessHours: text(160),

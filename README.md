@@ -1,6 +1,6 @@
-# CopyTech backend
+# Khan Copier Solutions backend
 
-The API of the CopyTech store: Node.js, Express 5 and MongoDB. It runs as a normal server on a computer and as a Netlify Function online. The website is in a separate repository.
+The API of the Khan Copier Solutions store: Node.js, Express 5 and MongoDB. It runs as a normal server on a computer and as a Netlify Function online. The website is in a separate repository.
 
 ## Run it on a computer
 

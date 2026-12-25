@@ -3,8 +3,10 @@ import mongoose from 'mongoose';
 const text = (value = '') => ({ type: String, trim: true, default: value });
 const settingsSchema = new mongoose.Schema({
   key: { type: String, default: 'main', unique: true, immutable: true },
-  storeName: text('CopyTech'),
-  tagline: text('Office printing, properly supplied'),
+  storeName: text('Khan Copier Solutions'),
+  // Shown on the contact and about pages. Leave empty to hide it.
+  ownerName: text(),
+  tagline: text('Print, copy, scan and more'),
   logo: text(),
   favicon: text(),
   contactEmail: text(),

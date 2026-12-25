@@ -128,8 +128,8 @@ export const banners = [
 ];
 
 export const settings = {
-  storeName: 'CopyTech', tagline: 'Office printing, properly supplied',
-  contactEmail: 'sales@copytech.example', phone: '+92 000 0000000', whatsapp: '', address: '', businessHours: 'Monday to Saturday, 9:00 to 18:00',
+  storeName: 'Khan Copier Solutions', tagline: 'Print, copy, scan and more',
+  contactEmail: '', phone: '', whatsapp: '', address: '', businessHours: 'Monday to Saturday, 9:00 to 18:00',
   footerText: 'Photocopiers, printers, supplies and parts for offices of every size.',
   aboutText: 'We supply photocopier machines, printers, scanners and the toner and parts that keep them working.\n\nOur job is to match each office with a machine that suits its workload, whether that is a compact printer for a front desk or a color system for a whole department. We sell new machines alongside refurbished ones that have been inspected, serviced and tested.\n\nIf you are not sure what you need, ask us for a quotation. Tell us how many people print and roughly how many pages a month, and we will suggest a machine and its running costs.',
   currency: 'PKR', shippingFlatRate: 1500, freeShippingThreshold: 100000,

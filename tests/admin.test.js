@@ -166,11 +166,12 @@ test('customers: no password data, deactivation ends the session', async () => {
 });
 
 test('settings: validated, public view hides bank details', async () => {
-  assert.equal((await admin.put('/admin/settings', { storeName: 'My Store', bankDetails: 'IBAN 1', currency: 'usd' })).body.settings.currency, 'USD');
+  assert.equal((await admin.put('/admin/settings', { storeName: 'My Store', ownerName: 'A. Owner', bankDetails: 'IBAN 1', currency: 'usd' })).body.settings.currency, 'USD');
   assert.equal((await admin.put('/admin/settings', { currency: 'ZZZ' })).status, 400);
   assert.equal((await admin.put('/admin/settings', { socialLinks: { facebook: 'javascript:alert(1)', instagram: '', linkedin: '', youtube: '', x: '' } })).status, 400);
   const { settings } = (await app.client().get('/settings')).body;
   assert.equal(settings.storeName, 'My Store');
+  assert.equal(settings.ownerName, 'A. Owner');
   assert.equal('bankDetails' in settings, false);
 });
 
