@@ -1,0 +1,17 @@
+[build]
+  command = "node --check server.js"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  external_node_modules = ["sharp", "mongoose", "mongodb"]
+
+# Every request that is not a file in "public" goes to the API.
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/api"
+  status = 200

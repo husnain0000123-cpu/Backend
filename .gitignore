@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Passwords and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.env
+
+# Uploaded pictures (kept in the database when online)
+uploads/
+
+# Netlify, logs, editors, system files
+.netlify/
+*.log
+coverage/
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
