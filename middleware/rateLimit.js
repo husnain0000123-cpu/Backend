@@ -49,4 +49,5 @@ export const passwordLimiter = limiter(15, env.authRateLimit, 'Too many failed a
   skipSuccessfulRequests: true, store: new DatabaseStore('password'), keyGenerator: (req) => String(req.user._id),
 });
 export const registerLimiter = limiter(60, env.authRateLimit * 2, 'Too many accounts created from this network. Please try again later.', { store: new DatabaseStore('register') });
+export const pushTestLimiter = limiter(15, 10, 'Too many test alerts. Please try again later.', { store: new DatabaseStore('push-test'), keyGenerator: (req) => String(req.user._id) });
 export const inquiryLimiter = limiter(60, env.authRateLimit * 2, 'Too many messages sent. Please try again later.', { store: new DatabaseStore('inquiry') });

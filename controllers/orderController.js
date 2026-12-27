@@ -2,6 +2,7 @@ import env from '../config/env.js';
 import Order from '../models/Order.js';
 import StoreSettings from '../models/StoreSettings.js';
 import { changeOrderStatus, placeOrder } from '../services/orderService.js';
+import { orderCancelledByCustomer, orderPlaced, orderStatusChanged, paymentStatusChanged } from '../services/pushService.js';
 import AppError, { notFound } from '../utils/AppError.js';
 import { STATUS_TRANSITIONS } from '../utils/constants.js';
 import { paginate, searchFilter, startOfDay } from '../utils/helpers.js';
@@ -16,6 +17,7 @@ const bankDetails = async (order) => (order.paymentMethod === 'bank_transfer' &&
 
 export async function createOrder(req, res) {
   const { order, payment } = await placeOrder(req.user, req.valid.body);
+  await orderPlaced(order); // Awaited, because a serverless host stops working once the reply is sent.
   res.status(201).json({ order: forCustomer(order), payment });
 }
 export async function myOrders(req, res) {
@@ -33,6 +35,7 @@ export async function cancelMyOrder(req, res) {
   const { id } = req.valid.params;
   if (!(await Order.exists({ _id: id, user: req.user._id }))) throw notFound('Order');
   const order = await changeOrderStatus({ orderId: id, status: 'cancelled', note: 'Cancelled by the customer', user: req.user, allowedFrom: ['pending'] });
+  await orderCancelledByCustomer(order);
   res.json({ order: forCustomer(order) });
 }
 
@@ -59,7 +62,9 @@ export async function getOrder(req, res) {
 }
 export async function updateStatus(req, res) {
   const { status, note } = req.valid.body;
-  res.json({ order: await forAdmin(await changeOrderStatus({ orderId: req.valid.params.id, status, note, user: req.user })) });
+  const order = await changeOrderStatus({ orderId: req.valid.params.id, status, note, user: req.user });
+  await orderStatusChanged(order);
+  res.json({ order: await forAdmin(order) });
 }
 export async function updatePayment(req, res) {
   const order = await Order.findById(req.valid.params.id);
@@ -70,6 +75,7 @@ export async function updatePayment(req, res) {
     order.notes.push({ text: `Payment status changed from ${order.paymentStatus} to ${paymentStatus}.`, author: req.user._id });
     order.paymentStatus = paymentStatus;
     await order.save();
+    await paymentStatusChanged(order);
   }
   res.json({ order: await forAdmin(order) });
 }

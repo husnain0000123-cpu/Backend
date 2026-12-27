@@ -13,7 +13,7 @@ import { apiLimiter } from './middleware/rateLimit.js';
 import adminRoutes from './routes/adminRoutes.js';
 import { accountRoutes, authRoutes } from './routes/authRoutes.js';
 import { bannerRoutes, brandRoutes, categoryRoutes, productRoutes } from './routes/catalogRoutes.js';
-import { cartRoutes, inquiryRoutes, orderRoutes } from './routes/shoppingRoutes.js';
+import { cartRoutes, inquiryRoutes, orderRoutes, pushRoutes } from './routes/shoppingRoutes.js';
 import { sendStoredImage, UPLOAD_DIR } from './services/storageService.js';
 
 const app = express();
@@ -39,6 +39,7 @@ app.use('/api/banners', bannerRoutes);
 app.use('/api/cart', cartRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/inquiries', inquiryRoutes);
+app.use('/api/push', pushRoutes);
 app.get('/api/settings', publicSettings);
 app.use('/api/admin', adminRoutes);
 app.use('/api', notFoundHandler);
